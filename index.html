@@ -68,6 +68,16 @@
       </div>
     </header>
 
+    <!-- Floating Dual-View Switcher Pill (Fixed position for mobile accessibility) -->
+    <div class="floating-view-toggle-widget" id="floating-view-switcher">
+      <button class="floating-toggle-btn active" id="float-customer-btn">
+        <i data-lucide="shopping-bag" style="width: 12px; height: 12px; display: inline; vertical-align: middle;"></i> Customer View
+      </button>
+      <button class="floating-toggle-btn" id="float-owner-btn">
+        <i data-lucide="layout-dashboard" style="width: 12px; height: 12px; display: inline; vertical-align: middle;"></i> Owner Dashboard
+      </button>
+    </div>
+
     <!-- CUSTOMER VIEW STOREFRONT CONTAINER -->
     <main class="view-panel active" id="customer-view-panel">
       
@@ -1054,6 +1064,24 @@
       <div class="live-activity-info">
         <h5 id="live-activity-name">Priya from Mumbai</h5>
         <p id="live-activity-text">just viewed Wedding Collection</p>
+      </div>
+    </div>
+
+    <!-- Interactive Demo Tour Widget -->
+    <div class="demo-tour-card" id="demo-tour-widget">
+      <div class="demo-tour-header">
+        <h4>✨ <span>Interactive Tour</span></h4>
+        <button class="demo-tour-close" id="tour-close-btn" title="Dismiss Tour">
+          <i data-lucide="x" style="width: 14px; height: 14px;"></i>
+        </button>
+      </div>
+      <p class="demo-tour-step-desc" id="tour-step-text">Loading tour steps...</p>
+      <div class="demo-tour-footer">
+        <span class="demo-tour-steps-indicator" id="tour-step-indicator">Step 1 of 5</span>
+        <div class="demo-tour-actions">
+          <button class="demo-tour-btn-xs demo-tour-btn-prev" id="tour-prev-btn">Prev</button>
+          <button class="demo-tour-btn-xs demo-tour-btn-next" id="tour-next-btn">Next</button>
+        </div>
       </div>
     </div>
 

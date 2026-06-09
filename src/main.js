@@ -110,6 +110,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // 12. Initialize Fake Live Activity Popups
   initFakeLiveActivityPopups();
+
+  // 13. Setup Onboarding Interactive Tour
+  setupDemoTour();
 });
 
 // --- HERO CAROUSEL ROTATION ---
@@ -138,6 +141,8 @@ function initHeroCarousel() {
 function initViewSwitchers() {
   const customerBtn = document.getElementById('view-customer-btn');
   const ownerBtn = document.getElementById('view-owner-btn');
+  const floatCustomerBtn = document.getElementById('float-customer-btn');
+  const floatOwnerBtn = document.getElementById('float-owner-btn');
   const logoLink = document.getElementById('logo-link');
   const footerAdminLink = document.getElementById('footer-admin-link');
 
@@ -149,6 +154,11 @@ function initViewSwitchers() {
   // Handle Header Button Clicks
   customerBtn.addEventListener('click', () => switchView('customer'));
   ownerBtn.addEventListener('click', () => switchView('owner'));
+  
+  // Handle Floating Widget clicks (highly visible on mobile)
+  if (floatCustomerBtn) floatCustomerBtn.addEventListener('click', () => switchView('customer'));
+  if (floatOwnerBtn) floatOwnerBtn.addEventListener('click', () => switchView('owner'));
+
   logoLink.addEventListener('click', (e) => {
     e.preventDefault();
     switchView('customer');
@@ -213,26 +223,33 @@ function switchView(mode) {
 
   const customerBtn = document.getElementById('view-customer-btn');
   const ownerBtn = document.getElementById('view-owner-btn');
+  const floatCustomerBtn = document.getElementById('float-customer-btn');
+  const floatOwnerBtn = document.getElementById('float-owner-btn');
   const storeUtilities = document.querySelector('.header-storefront-utilities');
 
   // Activate header buttons style
   customerBtn.classList.remove('active');
   ownerBtn.classList.remove('active', 'active-owner');
+  if (floatCustomerBtn) floatCustomerBtn.classList.remove('active');
+  if (floatOwnerBtn) floatOwnerBtn.classList.remove('active');
 
   if (mode === 'customer') {
     document.getElementById('customer-view-panel').classList.add('active');
     customerBtn.classList.add('active');
+    if (floatCustomerBtn) floatCustomerBtn.classList.add('active');
     if (storeUtilities) storeUtilities.style.display = 'flex';
     renderNavMenu();
   } else if (mode === 'customer-dashboard') {
     document.getElementById('customer-dashboard-panel').classList.add('active');
     customerBtn.classList.add('active');
+    if (floatCustomerBtn) floatCustomerBtn.classList.add('active');
     if (storeUtilities) storeUtilities.style.display = 'flex';
     renderCustomerDashboard();
     renderNavMenu();
   } else if (mode === 'owner') {
     document.getElementById('owner-dashboard-panel').classList.add('active');
     ownerBtn.classList.add('active', 'active-owner');
+    if (floatOwnerBtn) floatOwnerBtn.classList.add('active');
     if (storeUtilities) storeUtilities.style.display = 'none';
     renderOwnerDashboard();
     renderNavMenu();
@@ -246,6 +263,18 @@ function switchView(mode) {
   if (mode === 'customer' && mobileHome) updateMobileNavActive(mobileHome);
   if (mode === 'customer-dashboard' && mobileProfile) updateMobileNavActive(mobileProfile);
   if (mode === 'owner' && mobileAdmin) updateMobileNavActive(mobileAdmin);
+
+  // Sync Floating Switcher highlight
+  const floatSwitchWidget = document.getElementById('floating-view-switcher');
+  if (floatSwitchWidget) {
+    if (mode === 'owner') {
+      floatCustomerBtn.classList.remove('active');
+      floatOwnerBtn.classList.add('active');
+    } else {
+      floatCustomerBtn.classList.add('active');
+      floatOwnerBtn.classList.remove('active');
+    }
+  }
 
   // Redo Lucide Icons
   lucide.createIcons();
@@ -1199,4 +1228,109 @@ function initFakeLiveActivityPopups() {
       }
     }, item.delay);
   });
+}
+
+// --- INTERACTIVE DEMO ONBOARDING TOUR ---
+function setupDemoTour() {
+  const tourWidget = document.getElementById('demo-tour-widget');
+  const stepText = document.getElementById('tour-step-text');
+  const stepIndicator = document.getElementById('tour-step-indicator');
+  const prevBtn = document.getElementById('tour-prev-btn');
+  const nextBtn = document.getElementById('tour-next-btn');
+  const closeBtn = document.getElementById('tour-close-btn');
+
+  if (!tourWidget || !stepText || !stepIndicator || !prevBtn || !nextBtn || !closeBtn) return;
+
+  let currentStepIdx = 0;
+
+  const TOUR_STEPS = [
+    {
+      text: "<strong>Step 1: Brand Experience</strong><br>You are in <strong>Customer View</strong>. Look at the stunning luxury storefront! Below the banners, see <em>Fake Live Alerts</em> showing real-time customer actions.",
+      action: () => {
+        switchView('customer');
+        window.scrollToSection('home-section');
+      }
+    },
+    {
+      text: "<strong>Step 2: Interactive Leads Capture</strong><br>Enter your contact details in the <em>10% OFF Coupon Popup</em> (or wait for it to open). Submit the form to claim a discount.",
+      action: () => {
+        switchView('customer');
+        openPopup('lead-capture-popup');
+        window.scrollTo(0, 0);
+      }
+    },
+    {
+      text: "<strong>Step 3: Toggle Owner Dashboard</strong><br>Let's check the business side! Swapping is easy: click the floating <strong>Owner Dashboard</strong> button at the bottom center or top right.",
+      action: () => {
+        switchView('owner');
+        switchAdminTab('analytics');
+      }
+    },
+    {
+      text: "<strong>Step 4: Live CRM Data Sync</strong><br>Click the <strong>Leads CRM</strong> tab. <em>Notice how your test signup details appeared instantly at the top of the table!</em>",
+      action: () => {
+        switchView('owner');
+        switchAdminTab('crm');
+      }
+    },
+    {
+      text: "<strong>Step 5: WhatsApp Repeat Campaigns</strong><br>Go to the <strong>Campaigns</strong> tab. Click <em>Send Blast</em> on a festival campaign to see how easy it is to message your database.",
+      action: () => {
+        switchView('owner');
+        switchAdminTab('campaigns');
+      }
+    },
+    {
+      text: "<strong>Step 6: Business Growth blueprint</strong><br>Finally, go to the <strong>Business Growth Potential 🔥</strong> page. This shows you the side-by-side comparison to close the sale!",
+      action: () => {
+        switchView('owner');
+        switchAdminTab('growth-potential');
+      }
+    }
+  ];
+
+  function renderStep() {
+    const step = TOUR_STEPS[currentStepIdx];
+    stepText.innerHTML = step.text;
+    stepIndicator.textContent = `Step ${currentStepIdx + 1} of ${TOUR_STEPS.length}`;
+    
+    // Disable/enable prev
+    prevBtn.disabled = currentStepIdx === 0;
+    prevBtn.style.opacity = currentStepIdx === 0 ? '0.5' : '1';
+    
+    // Change next text on last step
+    if (currentStepIdx === TOUR_STEPS.length - 1) {
+      nextBtn.textContent = 'Finish';
+    } else {
+      nextBtn.textContent = 'Next';
+    }
+
+    // Trigger step-associated automatic action
+    step.action();
+  }
+
+  nextBtn.addEventListener('click', () => {
+    if (currentStepIdx < TOUR_STEPS.length - 1) {
+      currentStepIdx++;
+      renderStep();
+    } else {
+      // Finish Tour
+      tourWidget.style.display = 'none';
+      showToast('Tour completed! Let\'s close this client! 💼');
+    }
+  });
+
+  prevBtn.addEventListener('click', () => {
+    if (currentStepIdx > 0) {
+      currentStepIdx--;
+      renderStep();
+    }
+  });
+
+  closeBtn.addEventListener('click', () => {
+    tourWidget.style.display = 'none';
+  });
+
+  // Render initial tour step
+  renderStep();
 }

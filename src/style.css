@@ -2727,3 +2727,174 @@ footer {
   font-weight: 600;
 }
 
+/* Floating View Switcher (Highly visible on both mobile and desktop) */
+.floating-view-toggle-widget {
+  position: fixed;
+  top: 95px;
+  right: 20px;
+  z-index: 4100;
+  display: flex;
+  background-color: #111111;
+  border: 1.5px solid var(--gold-luxury);
+  padding: 4px;
+  border-radius: 40px;
+  box-shadow: var(--shadow-luxury);
+}
+
+.floating-toggle-btn {
+  padding: 8px 16px;
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.6);
+  cursor: pointer;
+  border-radius: 30px;
+  transition: var(--transition-smooth);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.floating-toggle-btn.active {
+  background-color: var(--gold-luxury);
+  color: #FFFFFF;
+  box-shadow: var(--shadow-sm);
+}
+
+@media (max-width: 768px) {
+  .floating-view-toggle-widget {
+    top: auto;
+    bottom: 75px;
+    left: 50%;
+    transform: translateX(-50%);
+    right: auto;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+  }
+}
+
+/* Interactive Demo Tour Widget */
+.demo-tour-card {
+  position: fixed;
+  bottom: 25px;
+  right: 20px;
+  width: 335px;
+  background-color: var(--glass-bg);
+  border: 1.5px solid var(--gold-luxury);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  padding: 20px;
+  box-shadow: var(--shadow-luxury);
+  z-index: 4600;
+  border-radius: 4px;
+  transition: var(--transition-smooth);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-left: 4px solid var(--gold-luxury);
+}
+
+@media (max-width: 768px) {
+  .demo-tour-card {
+    bottom: auto;
+    top: 10px;
+    left: 15px;
+    right: 15px;
+    width: auto;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  }
+}
+
+.demo-tour-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 8px;
+}
+
+.demo-tour-header h4 {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-dark);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+}
+
+.demo-tour-header h4 span {
+  color: var(--gold-luxury);
+}
+
+.demo-tour-step-desc {
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--text-body);
+  margin: 0;
+}
+
+.demo-tour-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 5px;
+}
+
+.demo-tour-steps-indicator {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.demo-tour-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.demo-tour-btn-xs {
+  padding: 6px 12px;
+  font-family: var(--font-sans);
+  font-size: 0.65rem;
+  letter-spacing: 0.05em;
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+  border: none;
+  transition: var(--transition-smooth);
+}
+
+.demo-tour-btn-prev {
+  background-color: var(--border-color);
+  color: var(--text-dark);
+}
+
+.demo-tour-btn-next {
+  background-color: var(--gold-luxury);
+  color: #FFFFFF;
+}
+
+.demo-tour-btn-next:hover {
+  background-color: var(--text-dark);
+}
+
+.demo-tour-close {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+}
+
+.demo-tour-close:hover {
+  color: var(--text-dark);
+}
+
+
