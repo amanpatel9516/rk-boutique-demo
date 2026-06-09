@@ -252,6 +252,10 @@ a {
   animation: fadeIn 0.6s ease;
 }
 
+#owner-dashboard-panel {
+  padding-top: var(--header-height);
+}
+
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: translateY(0); }
@@ -2727,13 +2731,13 @@ footer {
   font-weight: 600;
 }
 
-/* Floating View Switcher (Highly visible on both mobile and desktop) */
+/* Floating View Switcher (Only visible on mobile screens) */
 .floating-view-toggle-widget {
   position: fixed;
   top: 95px;
   right: 20px;
   z-index: 4100;
-  display: flex;
+  display: none; /* Hide on desktop */
   background-color: #111111;
   border: 1.5px solid var(--gold-luxury);
   padding: 4px;
@@ -2767,6 +2771,7 @@ footer {
 
 @media (max-width: 768px) {
   .floating-view-toggle-widget {
+    display: flex; /* Show on mobile */
     top: auto;
     bottom: 75px;
     left: 50%;

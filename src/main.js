@@ -290,26 +290,8 @@ function renderNavMenu() {
   menu.innerHTML = '';
 
   if (state.viewMode === 'owner') {
-    // Owner view links
-    const tabs = [
-      { id: 'analytics', label: 'Analytics', icon: 'bar-chart-2' },
-      { id: 'crm', label: 'Leads CRM', icon: 'users' },
-      { id: 'orders', label: 'Orders', icon: 'shopping-bag' },
-      { id: 'campaigns', label: 'Campaigns', icon: 'message-square' },
-      { id: 'growth-potential', label: 'Business Growth Potential 🔥', icon: 'trending-up' }
-    ];
-
-    tabs.forEach(tab => {
-      const a = document.createElement('a');
-      a.href = '#';
-      a.className = state.activeAdminTab === tab.id ? 'active' : '';
-      a.innerHTML = `<i data-lucide="${tab.icon}" style="width: 12px; height: 12px; display: inline; vertical-align: middle; margin-right: 4px;"></i> ${tab.label}`;
-      a.addEventListener('click', (e) => {
-        e.preventDefault();
-        switchAdminTab(tab.id);
-      });
-      menu.appendChild(a);
-    });
+    // Keep header navigation empty on Owner view to avoid duplication with the Admin Subpage Menu
+    return;
   } else {
     // Storefront links
     const links = [
