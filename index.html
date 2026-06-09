@@ -1,0 +1,1063 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RK Boutique - Mumbai's Premium Women's Fashion Destination</title>
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Discover designer Kurtis, Sharara Sets, Indo-Western suits & elegant fashion collections at RK Boutique, Malad West, Mumbai. Shop latest wedding and festival collections." />
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+  <body>
+    <!-- Premium Loading Screen -->
+    <div id="loading-screen">
+      <div class="loader-logo">RK BOUTIQUE</div>
+      <div class="loader-bar">
+        <div class="loader-progress"></div>
+      </div>
+    </div>
+
+    <!-- Header Navbar -->
+    <header id="site-header">
+      <div class="navbar-container">
+        <!-- Logo -->
+        <a href="#" class="logo-wrap" id="logo-link">
+          <span class="logo">RK BOUTIQUE</span>
+          <span class="logo-sub">MUMBAI</span>
+        </a>
+
+        <!-- Dynamic Navigation Links -->
+        <nav class="nav-menu" id="navigation-menu">
+          <!-- Populated dynamically based on View Mode -->
+        </nav>
+
+        <!-- Header Controls & Switcher -->
+        <div class="header-actions">
+          <!-- View Toggle Switcher (Prominent Client Closing Feature) -->
+          <div class="view-switcher-wrapper">
+            <button class="switch-btn active" id="view-customer-btn" title="View Storefront as Customer">
+              <i data-lucide="shopping-bag" style="width: 14px; height: 14px;"></i> Customer View
+            </button>
+            <button class="switch-btn" id="view-owner-btn" title="View Business Management Tools">
+              <i data-lucide="layout-dashboard" style="width: 14px; height: 14px;"></i> Owner Dashboard
+            </button>
+          </div>
+
+          <!-- Customer Utilities (Active in storefront mode) -->
+          <span class="header-storefront-utilities" style="display: flex; gap: 15px; align-items: center;">
+            <button class="action-icon-btn" id="header-wishlist-btn" title="Wishlist">
+              <i data-lucide="heart"></i>
+              <span class="badge-count" id="wishlist-count">0</span>
+            </button>
+            <button class="action-icon-btn" id="header-cart-btn" title="Cart">
+              <i data-lucide="shopping-cart"></i>
+              <span class="badge-count" id="cart-count">0</span>
+            </button>
+            <button class="action-icon-btn" id="header-profile-btn" title="My Account">
+              <i data-lucide="user"></i>
+            </button>
+          </span>
+        </div>
+
+        <!-- Mobile Menu Hamburger -->
+        <button class="hamburger" id="mobile-menu-toggle">
+          <i data-lucide="menu" style="width: 28px; height: 28px;"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- CUSTOMER VIEW STOREFRONT CONTAINER -->
+    <main class="view-panel active" id="customer-view-panel">
+      
+      <!-- Hero Section -->
+      <section class="hero-section" id="home-section">
+        <div class="hero-bg-carousel" id="hero-carousel">
+          <!-- Carousel images loaded via js -->
+        </div>
+        <div class="container">
+          <div class="hero-content-wrap">
+            <div class="hero-badge">Est. Mumbai</div>
+            <h1>RK Boutique<span>Mumbai's Trusted Women's Fashion Destination</span></h1>
+            <p>Designer Kurtis, Sharara Sets, Indo-Western Wear & Elegant Fashion Collections for Every Occasion. Tailored to perfection to make you stand out.</p>
+            <div class="hero-btn-group">
+              <button class="btn btn-gold" onclick="window.scrollToSection('best-sellers')">Browse Collection</button>
+              <a href="https://wa.me/919867426461?text=Hello%20RK%20Boutique%2C%20I%20am%20interested%20in%20viewing%20your%20latest%20designer%20collection.%20Please%20guide%20me." target="_blank" class="btn btn-whatsapp">
+                <i data-lucide="phone-call" style="margin-right: 8px; width: 16px; height: 16px;"></i> Order On WhatsApp
+              </a>
+              <button class="btn btn-outline" style="border-color: #FFFFFF; color: #FFFFFF;" onclick="window.scrollToSection('visit-store')">Visit Store</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Trust Bar -->
+      <section class="trust-bar">
+        <div class="container">
+          <div class="trust-container">
+            <div class="trust-item">
+              <i data-lucide="sparkles"></i>
+              <span>Premium Quality</span>
+            </div>
+            <div class="trust-item">
+              <i data-lucide="truck"></i>
+              <span>Fast Delivery</span>
+            </div>
+            <div class="trust-item">
+              <i data-lucide="shield-check"></i>
+              <span>Secure Ordering</span>
+            </div>
+            <div class="trust-item">
+              <i data-lucide="award"></i>
+              <span>Trusted Boutique</span>
+            </div>
+            <div class="trust-item">
+              <i data-lucide="heart-handshake"></i>
+              <span>Personalized Support</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured Collections -->
+      <section class="section-padding" id="collections-section" style="background-color: var(--bg-main);">
+        <div class="container">
+          <div class="section-header">
+            <h2>Featured Collections</h2>
+            <p>Exquisite ensembles curated matching our signature Instagram style</p>
+          </div>
+          <div class="collections-grid" id="featured-collections-container">
+            <!-- Dynamic Category Cards -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Best Sellers -->
+      <section class="section-padding" id="best-sellers" style="background-color: #FFFFFF;">
+        <div class="container">
+          <div class="section-header">
+            <h2>Our Bestselling Designs</h2>
+            <p>Highly loved, fast-selling designs right off our fashion feed</p>
+          </div>
+          <div class="products-grid" id="bestsellers-container">
+            <!-- Dynamic Bestsellers Cards -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Festival / Occasion Collections Banner -->
+      <section class="section-padding" id="festive-promo-section" style="background-color: var(--bg-main);">
+        <div class="container">
+          <div class="festive-banners-container">
+            
+            <div class="festive-banner">
+              <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&q=80&w=800" class="festive-banner-img" alt="Wedding Wear Collection" />
+              <div class="festive-banner-content">
+                <h4>Royal Ensembles</h4>
+                <h3>Wedding Collection</h3>
+                <p>Heavy zari work organza lehengas, pure silk suits, and customized bridal party outfits crafted by master weavers.</p>
+                <button class="btn btn-gold" onclick="window.scrollToSection('best-sellers')">Explore Now</button>
+              </div>
+            </div>
+
+            <div class="festive-banner" style="padding: 40px;">
+              <img src="https://images.unsplash.com/photo-1631856955409-df9cfc1bc696?auto=format&fit=crop&q=80&w=800" class="festive-banner-img" alt="Festive Wear Collection" />
+              <div class="festive-banner-content">
+                <h4>Limited Edition</h4>
+                <h3>Festive & Diwali</h3>
+                <p>Vibrant Shararas and Indo-Western sets featuring exquisite mirror & gota embellishments.</p>
+                <button class="btn btn-dark" onclick="window.scrollToSection('best-sellers')">View Festive Edit</button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- Instagram Showcase (As Seen On Instagram) -->
+      <section class="section-padding" id="instagram-section" style="background-color: #FFFFFF;">
+        <div class="container">
+          <div class="section-header">
+            <h2>As Seen On Instagram</h2>
+            <p>Join our 25.6K+ followers! Daily styling tips & reels live from @rkboutique9</p>
+          </div>
+          <div class="insta-grid" id="instagram-feed-container">
+            <!-- Simulated Instagram Posts Grid -->
+          </div>
+          <div class="social-proof-strip">
+            <div class="proof-item">
+              <div class="proof-number">25,600+</div>
+              <div class="proof-label">Instagram Followers</div>
+            </div>
+            <div class="proof-item">
+              <div class="proof-number">1,700+</div>
+              <div class="proof-label">Fashion Posts</div>
+            </div>
+            <div class="proof-item">
+              <div class="proof-number">5,000+</div>
+              <div class="proof-label">Happy Customers</div>
+            </div>
+            <div class="proof-item">
+              <div class="proof-number">Thousands</div>
+              <div class="proof-label">Orders Delivered</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Before vs After Revenue section (Business transformation) -->
+      <section class="section-padding" id="before-after-section" style="background-color: #FFFFFF; border-bottom: 1px solid var(--border-color);">
+        <div class="container">
+          <div class="section-header">
+            <h2>Business Transformation</h2>
+            <p>How a premium website elevates RK Boutique beyond social DMs</p>
+          </div>
+          <div class="comparison-section">
+            <div class="about-grid" style="gap: 40px; margin-bottom: 40px;">
+              <div>
+                <h3 style="font-size: 1.6rem; margin-bottom: 15px; color: #C2410C;"><i data-lucide="alert-triangle" style="vertical-align:middle; margin-right:8px;"></i> Today (Instagram Only)</h3>
+                <ul style="list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 0.85rem;">
+                  <li style="display:flex; align-items:start; gap:8px;"><i data-lucide="x" style="width:16px; height:16px; color:#DC2626; flex-shrink:0; margin-top:2px;"></i> <span><strong>DM Orders</strong>: Coordinates sizing and availability over chat manually.</span></li>
+                  <li style="display:flex; align-items:start; gap:8px;"><i data-lucide="x" style="width:16px; height:16px; color:#DC2626; flex-shrink:0; margin-top:2px;"></i> <span><strong>Customer Data Lost</strong>: Customer contact info is locked inside social messages.</span></li>
+                  <li style="display:flex; align-items:start; gap:8px;"><i data-lucide="x" style="width:16px; height:16px; color:#DC2626; flex-shrink:0; margin-top:2px;"></i> <span><strong>No Analytics</strong>: Inability to track exact analytics on which designs are popular.</span></li>
+                  <li style="display:flex; align-items:start; gap:8px;"><i data-lucide="x" style="width:16px; height:16px; color:#DC2626; flex-shrink:0; margin-top:2px;"></i> <span><strong>No Repeat Marketing</strong>: Past buyers are rarely retargeted systematically.</span></li>
+                </ul>
+              </div>
+              <div>
+                <h3 style="font-size: 1.6rem; margin-bottom: 15px; color: #065F46;"><i data-lucide="check-circle" style="vertical-align:middle; margin-right:8px; color: var(--gold-luxury)"></i> With RK Boutique Website</h3>
+                <ul style="list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 0.85rem;">
+                  <li style="display:flex; align-items:start; gap:8px;"><i data-lucide="check" style="width:16px; height:16px; color:#10B981; flex-shrink:0; margin-top:2px;"></i> <span><strong>Automated Database</strong>: Popups automatically collect contact data.</span></li>
+                  <li style="display:flex; align-items:start; gap:8px;"><i data-lucide="check" style="width:16px; height:16px; color:#10B981; flex-shrink:0; margin-top:2px;"></i> <span><strong>WhatsApp Campaigns</strong>: Launch broadcast templates with high read rates.</span></li>
+                  <li style="display:flex; align-items:start; gap:8px;"><i data-lucide="check" style="width:16px; height:16px; color:#10B981; flex-shrink:0; margin-top:2px;"></i> <span><strong>Interactive Analytics</strong>: Own detailed reports on clicks and top-interest designs.</span></li>
+                  <li style="display:flex; align-items:start; gap:8px;"><i data-lucide="check" style="width:16px; height:16px; color:#10B981; flex-shrink:0; margin-top:2px;"></i> <span><strong>Repeat Customers</strong>: Easily drive repeat checks and seasonal buys.</span></li>
+                </ul>
+              </div>
+            </div>
+
+            <h3 style="font-family:var(--font-sans); font-size:1.05rem; text-transform:uppercase; letter-spacing:0.05em; border-top:1px solid var(--border-color); padding-top:20px; margin-top:20px; color: var(--text-dark);">Potential Result comparison</h3>
+            <div class="premium-table-wrap">
+              <table class="comp-table">
+                <thead>
+                  <tr>
+                    <th>Metric</th>
+                    <th>Current (Instagram Only)</th>
+                    <th>With Website</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Leads & Contacts / Month</strong></td>
+                    <td><span class="comp-tag tag-before">50</span></td>
+                    <td><span class="comp-tag tag-after">300</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Repeat Customers</strong></td>
+                    <td><span class="comp-tag tag-before">Low</span></td>
+                    <td><span class="comp-tag tag-after">High</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Revenue Tracking</strong></td>
+                    <td><span class="comp-tag tag-before">No</span></td>
+                    <td><span class="comp-tag tag-after">Yes</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Marketing Campaigns</strong></td>
+                    <td><span class="comp-tag tag-before">Manual</span></td>
+                    <td><span class="comp-tag tag-after">Automated</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Customer Reviews Testimonials -->
+      <section class="section-padding" id="reviews-section" style="background-color: var(--bg-main);">
+        <div class="container">
+          <div class="section-header">
+            <h2>Client Diaries</h2>
+            <p>What fashion lovers say about our design collection and fit quality</p>
+          </div>
+          <div class="reviews-container" id="reviews-feed-container">
+            <!-- Dynamic Review Cards -->
+          </div>
+        </div>
+      </section>
+
+      <!-- About RK Boutique -->
+      <section class="section-padding" id="about-section" style="background-color: #FFFFFF;">
+        <div class="container">
+          <div class="about-grid">
+            <div class="about-content">
+              <div class="hero-badge" style="margin-bottom: 15px;">Our Story</div>
+              <h3>Redefining Mumbai's Fashion Aura</h3>
+              <p>RK Boutique is a trusted fashion destination in Mumbai, offering carefully curated designer wear, elegant ethnic collections, premium fabrics, and personalized customer styling services. We focus on premium quality hand-work, custom adjustments, and affordable luxury designs that translate beautifully from screen to reality.</p>
+              <div class="about-checklist">
+                <div class="checklist-item">
+                  <i data-lucide="check-circle-2"></i> Premium Fashion
+                </div>
+                <div class="checklist-item">
+                  <i data-lucide="check-circle-2"></i> Trendy Collections
+                </div>
+                <div class="checklist-item">
+                  <i data-lucide="check-circle-2"></i> Affordable Luxury
+                </div>
+                <div class="checklist-item">
+                  <i data-lucide="check-circle-2"></i> Personalized Styling
+                </div>
+                <div class="checklist-item" style="grid-column: span 2;">
+                  <i data-lucide="check-circle-2"></i> Trusted By Thousands of Instagram Followers
+                </div>
+              </div>
+            </div>
+            <div class="about-visual">
+              <img src="https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&q=80&w=800" class="about-img" alt="Boutique Tailoring Setup" />
+              <div class="about-badge-overlay">
+                <div class="about-badge-title">25.6K</div>
+                <div class="about-badge-text">Fans on Socials</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Store Visit Locator Section -->
+      <section class="section-padding" id="visit-store" style="background-color: var(--bg-main);">
+        <div class="container">
+          <div class="section-header">
+            <h2>Visit Our Boutique</h2>
+            <p>Step in to touch our fabrics and try on your favorite selections in Mumbai</p>
+          </div>
+          <div class="visit-grid">
+            
+            <div class="visit-info-card">
+              <div>
+                <h3>RK Boutique Malad</h3>
+                
+                <div class="info-item">
+                  <div class="info-item-icon"><i data-lucide="map-pin"></i></div>
+                  <div class="info-item-content">
+                    <h4>Address</h4>
+                    <p>Shop No. 7, Maitri Heights, Marve Road, Malad West, Mumbai, Maharashtra 400064</p>
+                  </div>
+                </div>
+
+                <div class="info-item">
+                  <div class="info-item-icon"><i data-lucide="clock"></i></div>
+                  <div class="info-item-content">
+                    <h4>Timings</h4>
+                    <p>Open Daily: 11:00 AM - 9:00 PM</p>
+                  </div>
+                </div>
+
+                <div class="info-item">
+                  <div class="info-item-icon"><i data-lucide="phone"></i></div>
+                  <div class="info-item-content">
+                    <h4>Customer Care</h4>
+                    <p>+91 9867426461</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="visit-buttons">
+                <a href="https://maps.google.com/?q=Maitri+Heights+Marve+Road+Malad+West+Mumbai" target="_blank" class="btn btn-dark btn-xs" style="font-size: 0.75rem; padding: 10px 20px;">
+                  <i data-lucide="navigation" style="margin-right: 6px; width: 14px; height: 14px;"></i> Directions
+                </a>
+                <a href="tel:9867426461" class="btn btn-outline btn-xs" style="font-size: 0.75rem; padding: 10px 20px;">
+                  <i data-lucide="phone-call" style="margin-right: 6px; width: 14px; height: 14px;"></i> Call Store
+                </a>
+                <a href="https://wa.me/919867426461?text=Hello%20RK%20Boutique%2C%20I%20am%20planning%20to%20visit%20your%20Malad%20store.%20Are%20you%20open%20today%3F" target="_blank" class="btn btn-whatsapp btn-xs" style="font-size: 0.75rem; padding: 10px 20px;">
+                  <i data-lucide="message-square" style="margin-right: 6px; width: 14px; height: 14px;"></i> Chat
+                </a>
+              </div>
+            </div>
+
+            <!-- Map Graphic Placeholder styled elegantly -->
+            <div class="visit-map-card">
+              <div class="map-placeholder-bg">
+                <a href="https://maps.google.com/?q=Maitri+Heights+Marve+Road+Malad+West+Mumbai" target="_blank" class="map-pin-btn">
+                  <i data-lucide="map-pin" style="width: 28px; height: 28px;"></i>
+                </a>
+                <h4 style="margin-bottom: 5px;">Maitri Heights, Malad West</h4>
+                <p style="font-size: 0.8rem; color: var(--text-muted); max-width: 300px; margin-bottom: 15px;">Shop No. 7, Marve Road near Malad Station, Mumbai</p>
+                <a href="https://maps.google.com/?q=Maitri+Heights+Marve+Road+Malad+West+Mumbai" target="_blank" class="btn btn-gold btn-xs" style="font-size:0.75rem; padding:8px 18px;">Open Google Maps</a>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- CUSTOMER ACCOUNT DASHBOARD CONTAINER -->
+    <main class="view-panel" id="customer-dashboard-panel">
+      <div class="container section-padding">
+        <div class="section-header">
+          <h2>My Account</h2>
+          <p>Manage your boutique orders, wishlist, and rewards details</p>
+        </div>
+        
+        <div class="dashboard-grid">
+          <!-- Sidebar Menu -->
+          <div class="dashboard-sidebar-menu">
+            <button class="dashboard-sidebar-btn active" data-dashboard-tab="orders">
+              <i data-lucide="package" style="width: 16px; height: 16px;"></i> My Orders
+            </button>
+            <button class="dashboard-sidebar-btn" data-dashboard-tab="wishlist">
+              <i data-lucide="heart" style="width: 16px; height: 16px;"></i> Wishlist (<span id="dash-wishlist-count">0</span>)
+            </button>
+            <button class="dashboard-sidebar-btn" data-dashboard-tab="profile">
+              <i data-lucide="settings" style="width: 16px; height: 16px;"></i> Profile Settings
+            </button>
+            <button class="dashboard-sidebar-btn" data-dashboard-tab="address">
+              <i data-lucide="map-pin" style="width: 16px; height: 16px;"></i> Address Book
+            </button>
+            <button class="dashboard-sidebar-btn" data-dashboard-tab="rewards">
+              <i data-lucide="sparkles" style="width: 16px; height: 16px;"></i> Loyalty Rewards
+            </button>
+          </div>
+
+          <!-- Content Card Container -->
+          <div class="dashboard-content-card" id="dashboard-content-container">
+            <!-- Active Subpage Content Rendered Here Dynamically -->
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- OWNER BUSINESS VIEW PANEL (ADMIN PORTAL WOW FACTOR) -->
+    <main class="view-panel" id="owner-dashboard-panel">
+      <!-- Admin Header Menu -->
+      <div style="background-color: var(--text-dark); border-bottom: 2px solid var(--gold-luxury); padding: 15px 0;">
+        <div class="container" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px;">
+          <div>
+            <h3 style="color: #FFFFFF; font-family: var(--font-sans); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.1em; display: flex; align-items: center; gap: 8px;">
+              <span style="display: inline-block; width: 8px; height: 8px; background-color: #25D366; border-radius: 50%;"></span>
+              RK Boutique Owner Console
+            </h3>
+            <p style="font-size: 0.7rem; color: var(--gold-luxury); margin-top: 2px;">ChesitaWorkHub Marketing & Sales Dashboard</p>
+          </div>
+          <!-- Admin Subpage Tab Menu -->
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <button class="btn btn-outline btn-xs admin-nav-btn active" data-admin-tab="analytics" style="padding: 8px 16px; border-color: rgba(255,255,255,0.2); color: #FFF; font-size: 0.7rem;">
+              <i data-lucide="bar-chart-3" style="width: 12px; height: 12px; margin-right: 6px;"></i> Analytics
+            </button>
+            <button class="btn btn-outline btn-xs admin-nav-btn" data-admin-tab="crm" style="padding: 8px 16px; border-color: rgba(255,255,255,0.2); color: #FFF; font-size: 0.7rem;">
+              <i data-lucide="users" style="width: 12px; height: 12px; margin-right: 6px;"></i> Leads CRM <span id="admin-crm-badge" style="background-color: var(--gold-luxury); color: #111; padding: 2px 5px; border-radius: 10px; font-size: 0.6rem; font-weight: bold; margin-left: 4px;">5</span>
+            </button>
+            <button class="btn btn-outline btn-xs admin-nav-btn" data-admin-tab="orders" style="padding: 8px 16px; border-color: rgba(255,255,255,0.2); color: #FFF; font-size: 0.7rem;">
+              <i data-lucide="shopping-bag" style="width: 12px; height: 12px; margin-right: 6px;"></i> Orders
+            </button>
+            <button class="btn btn-outline btn-xs admin-nav-btn" data-admin-tab="campaigns" style="padding: 8px 16px; border-color: rgba(255,255,255,0.2); color: #FFF; font-size: 0.7rem;">
+              <i data-lucide="message-square" style="width: 12px; height: 12px; margin-right: 6px;"></i> Campaigns
+            </button>
+            <button class="btn btn-outline btn-xs admin-nav-btn" data-admin-tab="growth-potential" style="padding: 8px 16px; border-color: var(--gold-luxury); color: var(--gold-luxury); font-size: 0.7rem; font-weight: 700; background: linear-gradient(135deg, rgba(197, 165, 114, 0.1) 0%, rgba(17,17,17,0) 100%);">
+              <i data-lucide="trending-up" style="width: 12px; height: 12px; margin-right: 6px;"></i> Business Growth Potential 🔥
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="container section-padding" style="padding-top: 40px;">
+        
+        <!-- SUBPAGE: ANALYTICS -->
+        <div class="admin-subpage active" id="admin-analytics-page">
+          
+          <!-- Customer Inquiry Counter Grid (Psychological Wow Factor) -->
+          <div class="inquiry-counter-grid">
+            <div class="inquiry-counter-card">
+              <div class="inquiry-counter-number">147</div>
+              <div class="inquiry-counter-label">Product Inquiries This Month</div>
+            </div>
+            <div class="inquiry-counter-card">
+              <div class="inquiry-counter-number">89</div>
+              <div class="inquiry-counter-label">WhatsApp Orders Received</div>
+            </div>
+            <div class="inquiry-counter-card">
+              <div class="inquiry-counter-number">52</div>
+              <div class="inquiry-counter-label">Returning Active Customers</div>
+            </div>
+          </div>
+
+          <!-- KPI Metrics Row (Believable & Aspirational Numbers) -->
+          <div class="owner-kpi-grid">
+            
+            <div class="kpi-card">
+              <div class="kpi-card-header">
+                <span>Monthly Visitors</span>
+                <i data-lucide="users" style="width: 16px; height: 16px; color: var(--gold-luxury);"></i>
+              </div>
+              <div class="kpi-card-value">12,450</div>
+              <div class="kpi-card-trend">
+                <span class="trend-up"><i data-lucide="arrow-up-right" style="width: 12px; height: 12px; display: inline;"></i> +24%</span> vs Instagram only
+              </div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-card-header">
+                <span>Total Orders</span>
+                <i data-lucide="shopping-cart" style="width: 16px; height: 16px; color: var(--gold-luxury);"></i>
+              </div>
+              <div class="kpi-card-value">386</div>
+              <div class="kpi-card-trend">
+                <span class="trend-up"><i data-lucide="arrow-up-right" style="width: 12px; height: 12px; display: inline;"></i> +18%</span> monthly growth
+              </div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-card-header">
+                <span>Monthly Revenue</span>
+                <i data-lucide="indian-rupee" style="width: 16px; height: 16px; color: var(--gold-luxury);"></i>
+              </div>
+              <div class="kpi-card-value">₹4,82,000</div>
+              <div class="kpi-card-trend">
+                <span class="trend-up"><i data-lucide="arrow-up-right" style="width: 12px; height: 12px; display: inline;"></i> +32%</span> from online orders
+              </div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-card-header">
+                <span>Returning Customer %</span>
+                <i data-lucide="refresh-cw" style="width: 16px; height: 16px; color: var(--gold-luxury);"></i>
+              </div>
+              <div class="kpi-card-value">42%</div>
+              <div class="kpi-card-trend">
+                <span class="trend-up"><i data-lucide="arrow-up-right" style="width: 12px; height: 12px; display: inline;"></i> +15%</span> via repeat marketing
+              </div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-card-header">
+                <span>WhatsApp Orders</span>
+                <i data-lucide="phone-call" style="width: 16px; height: 16px; color: #25D366;"></i>
+              </div>
+              <div class="kpi-card-value">215</div>
+              <div class="kpi-card-trend">
+                <span style="color: var(--text-muted);">55.6% of total sales</span>
+              </div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-card-header">
+                <span>Leads CRM Database</span>
+                <i data-lucide="database" style="width: 16px; height: 16px; color: var(--gold-luxury);"></i>
+              </div>
+              <div class="kpi-card-value" id="admin-lead-kpi-count">1,120</div>
+              <div class="kpi-card-trend">
+                <span class="trend-up"><i data-lucide="arrow-up-right" style="width: 12px; height: 12px; display: inline;"></i> +112</span> new leads this week
+              </div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-card-header">
+                <span>Average Order Value</span>
+                <i data-lucide="sparkles" style="width: 16px; height: 16px; color: var(--gold-luxury);"></i>
+              </div>
+              <div class="kpi-card-value">₹2,450</div>
+              <div class="kpi-card-trend">
+                <span style="color: var(--text-muted);">High ticket sales</span>
+              </div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-card-header">
+                <span>Bestselling Category</span>
+                <i data-lucide="award" style="width: 16px; height: 16px; color: var(--gold-luxury);"></i>
+              </div>
+              <div class="kpi-card-value" style="font-size: 1.25rem; font-family: var(--font-sans); text-transform: uppercase; letter-spacing: 0.05em; font-weight: bold; margin-top: 10px;">Sharara Sets</div>
+              <div class="kpi-card-trend">
+                <span style="color: var(--text-muted);">38% of total revenue</span>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- SVG Charts Row -->
+          <div class="owner-charts-grid">
+            <div class="chart-card">
+              <h3>Monthly Revenue & Growth Trend (₹)</h3>
+              <div id="revenue-trend-chart" style="flex-grow: 1; min-height: 220px; display: flex; align-items: center; justify-content: center;">
+                <!-- Revenue Chart SVG -->
+              </div>
+            </div>
+            <div class="chart-card">
+              <h3>Traffic Channels Distribution</h3>
+              <div id="traffic-channels-chart" style="flex-grow: 1; min-height: 220px;">
+                <!-- Traffic Donut SVG -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Charts & Feeds Row (Imagination Triggers) -->
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 24px;">
+            <!-- Live Channel Insights -->
+            <div style="background-color: var(--bg-card); border: 1px solid var(--border-color); padding: 24px; display:flex; flex-direction:column; justify-content:space-between;">
+              <h3 style="font-size: 1.25rem; margin-bottom: 20px;">Live Channel Insights</h3>
+              <div style="display: flex; flex-direction: column; gap: 15px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border-color); padding-bottom:10px;">
+                  <span style="font-size:0.85rem; font-weight:600;"><i data-lucide="message-circle" style="width:14px; height:14px; vertical-align:middle; margin-right:6px; color:#25D366;"></i> WhatsApp Inquiries</span>
+                  <strong style="color:var(--text-dark); font-size:0.9rem;">147 this month</strong>
+                </div>
+                <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border-color); padding-bottom:10px;">
+                  <span style="font-size:0.85rem; font-weight:600;"><i data-lucide="heart" style="width:14px; height:14px; vertical-align:middle; margin-right:6px; color:#E02424;"></i> Wishlist Saves</span>
+                  <strong style="color:var(--text-dark); font-size:0.9rem;">89 product saves</strong>
+                </div>
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <span style="font-size:0.85rem; font-weight:600;"><i data-lucide="check-square" style="width:14px; height:14px; vertical-align:middle; margin-right:6px; color:var(--gold-luxury);"></i> Lead Popup Conversion</span>
+                  <strong style="color:var(--text-dark); font-size:0.9rem;">9.2% rate</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- Recent Sales Feed -->
+            <div style="background-color: var(--bg-card); border: 1px solid var(--border-color); padding: 24px;">
+              <h3 style="font-size: 1.25rem; margin-bottom: 20px; display:flex; align-items:center; gap:8px;">
+                <span style="display:inline-block; width:8px; height:8px; background-color:#25D366; border-radius:50%; animation: pulse-gold 1.5s infinite;"></span>
+                Recent Store Orders (Live Feed)
+              </h3>
+              <div style="display: flex; flex-direction: column; gap: 15px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-color); padding-bottom: 10px;">
+                  <div>
+                    <h5 style="font-family: var(--font-sans); font-size: 0.85rem; font-weight: 700; color: var(--text-dark);">Designer Sharara Set</h5>
+                    <p style="font-size: 0.72rem; color: var(--text-muted);">Priya Sharma &bull; WhatsApp Order</p>
+                  </div>
+                  <div style="text-align: right;">
+                    <strong style="font-size: 0.85rem; color: var(--text-dark);">₹3,499</strong>
+                    <p style="font-size: 0.7rem; color: #16803D; font-weight: 600;">2 mins ago</p>
+                  </div>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-color); padding-bottom: 10px;">
+                  <div>
+                    <h5 style="font-family: var(--font-sans); font-size: 0.85rem; font-weight: 700; color: var(--text-dark);">Premium Cotton Kurti</h5>
+                    <p style="font-size: 0.72rem; color: var(--text-muted);">Sneha Patel &bull; Website Checkout</p>
+                  </div>
+                  <div style="text-align: right;">
+                    <strong style="font-size: 0.85rem; color: var(--text-dark);">₹1,850</strong>
+                    <p style="font-size: 0.7rem; color: #16803D; font-weight: 600;">10 mins ago</p>
+                  </div>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                  <div>
+                    <h5 style="font-family: var(--font-sans); font-size: 0.85rem; font-weight: 700; color: var(--text-dark);">Party Wear Velvet Collection</h5>
+                    <p style="font-size: 0.72rem; color: var(--text-muted);">Riya Sen &bull; WhatsApp Link</p>
+                  </div>
+                  <div style="text-align: right;">
+                    <strong style="font-size: 0.85rem; color: var(--text-dark);">₹4,200</strong>
+                    <p style="font-size: 0.7rem; color: #16803D; font-weight: 600;">35 mins ago</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- SUBPAGE: LEADS CRM (LIVE DEMO) -->
+        <div class="admin-subpage" id="admin-crm-page">
+          <div style="background-color: var(--bg-card); border: 1px solid var(--border-color); padding: 30px; margin-bottom: 30px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; margin-bottom: 20px;">
+              <div>
+                <h3>Customer Leads CRM Database</h3>
+                <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 4px;">Demonstration: Add a lead via the "10% OFF" popup on the storefront, switch back here, and see it instantly added below!</p>
+              </div>
+              <div style="display: flex; gap: 10px;">
+                <input type="text" id="crm-search-input" placeholder="Search name or phone..." class="form-control" style="font-size: 0.8rem; padding: 8px 16px; border-radius: 4px; width: 220px;" />
+                <button class="btn btn-gold" id="btn-simulate-crm-lead" style="font-size: 0.75rem; padding: 8px 16px; text-transform: uppercase;">
+                  <i data-lucide="plus-circle" style="width: 14px; height: 14px; margin-right: 6px;"></i> Test Lead Add
+                </button>
+              </div>
+            </div>
+
+            <!-- CRM Leads Table -->
+            <div class="premium-table-wrap">
+              <table class="premium-table">
+                <thead>
+                  <tr>
+                    <th>Customer Name</th>
+                    <th>Phone Number</th>
+                    <th>Email Address</th>
+                    <th>Interested In</th>
+                    <th>Source Channel</th>
+                    <th>Capture Time</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="crm-leads-tbody">
+                  <!-- Leads Rendered dynamically -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Highlight CRM Value pitch card -->
+          <div style="background: linear-gradient(135deg, var(--text-dark) 0%, #333333 100%); color: #FFFFFF; padding: 40px; border-left: 4px solid var(--gold-luxury);">
+            <div class="about-grid">
+              <div>
+                <h3 style="color:#FFFFFF; margin-bottom:15px; font-size: 1.6rem;">Why a Customer Database is your Greatest Asset</h3>
+                <p style="color: rgba(255,255,255,0.7); font-size:0.85rem; margin-bottom: 20px;">Right now on Instagram, you do not own your customer list. If Instagram changes its algorithm or disables your page, your 25,600+ follower contact book is lost. With a website database, you own every customer's name, phone, and purchase interest forever. You can launch festival broadcasts directly via WhatsApp at zero cost.</p>
+              </div>
+              <div style="display:flex; justify-content:center; align-items:center;">
+                <div style="background-color: rgba(255, 255, 255, 0.05); padding: 25px; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 4px; text-align: center; width: 100%;">
+                  <div style="color: var(--gold-luxury); font-size: 2.2rem; font-family: var(--font-serif); font-weight: bold; margin-bottom: 5px;">1,120+</div>
+                  <div style="font-size:0.75rem; text-transform:uppercase; letter-spacing:0.1em; color:rgba(255,255,255,0.6);">Reachable Contact Book</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUBPAGE: ORDERS -->
+        <div class="admin-subpage" id="admin-orders-page">
+          <div style="background-color: var(--bg-card); border: 1px solid var(--border-color); padding: 30px; margin-bottom: 30px;">
+            <h3 style="margin-bottom: 20px;">Recent Store Orders</h3>
+            <div class="premium-table-wrap">
+              <table class="premium-table">
+                <thead>
+                  <tr>
+                    <th>Order ID</th>
+                    <th>Customer</th>
+                    <th>Phone</th>
+                    <th>Items Ordered</th>
+                    <th>Total Value</th>
+                    <th>Order Date</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-orders-tbody">
+                  <!-- Orders rendered dynamically -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUBPAGE: CAMPAIGNS & MARKETING AUTOMATION -->
+        <div class="admin-subpage" id="admin-campaigns-page">
+          <div style="background-color: var(--bg-card); border: 1px solid var(--border-color); padding: 30px; margin-bottom: 30px;">
+            <div style="margin-bottom: 25px;">
+              <h3>WhatsApp Repeat Marketing Automation</h3>
+              <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 4px;">Launch direct campaigns to your collected leads database. Show them new arrivals or offer coupon codes to drive repeat sales.</p>
+            </div>
+
+            <div class="campaigns-grid" id="admin-campaigns-container">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- SUBPAGE: BUSINESS GROWTH POTENTIAL (HIDDEN CLOSING ENGINE) -->
+        <div class="admin-subpage" id="admin-growth-potential-page">
+          <div class="section-header">
+            <h2>Business Growth Potential</h2>
+            <p>How RK Boutique transforms from a social catalog to a high-revenue luxury fashion brand</p>
+          </div>
+
+          <!-- 6 Pillars Grid -->
+          <div class="products-grid" style="grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 40px;">
+            
+            <div style="background-color: var(--bg-card); border: 1px solid var(--border-color); padding: 25px; border-top: 3px solid var(--gold-luxury);">
+              <div style="color: var(--gold-luxury); margin-bottom: 15px;"><i data-lucide="database" style="width:32px; height:32px;"></i></div>
+              <h4 style="font-family: var(--font-sans); font-size:1rem; margin-bottom:10px;">1. Customer Database</h4>
+              <p style="font-size:0.8rem; color:var(--text-muted); line-height:1.5;">Build an active contact list of names and phones. Unlike Instagram, you own this database 100% and can contact them anytime.</p>
+            </div>
+
+            <div style="background-color: var(--bg-card); border: 1px solid var(--border-color); padding: 25px; border-top: 3px solid var(--gold-luxury);">
+              <div style="color: var(--gold-luxury); margin-bottom: 15px;"><i data-lucide="message-square" style="width:32px; height:32px;"></i></div>
+              <h4 style="font-family: var(--font-sans); font-size:1rem; margin-bottom:10px;">2. WhatsApp Marketing</h4>
+              <p style="font-size:0.8rem; color:var(--text-muted); line-height:1.5;">Broadcast updates on new collections directly to chats. Achieves 98% open rates compared to email or missed social feed posts.</p>
+            </div>
+
+            <div style="background-color: var(--bg-card); border: 1px solid var(--border-color); padding: 25px; border-top: 3px solid var(--gold-luxury);">
+              <div style="color: var(--gold-luxury); margin-bottom: 15px;"><i data-lucide="sparkles" style="width:32px; height:32px;"></i></div>
+              <h4 style="font-family: var(--font-sans); font-size:1rem; margin-bottom:10px;">3. Festival Campaigns</h4>
+              <p style="font-size:0.8rem; color:var(--text-muted); line-height:1.5;">Send targeted links for Diwali, Eid, and wedding seasons. Re-engage buyers when search intent is at its peak.</p>
+            </div>
+
+            <div style="background-color: var(--bg-card); border: 1px solid var(--border-color); padding: 25px; border-top: 3px solid var(--gold-luxury);">
+              <div style="color: var(--gold-luxury); margin-bottom: 15px;"><i data-lucide="gift" style="width:32px; height:32px;"></i></div>
+              <h4 style="font-family: var(--font-sans); font-size:1rem; margin-bottom:10px;">4. Loyalty Program</h4>
+              <p style="font-size:0.8rem; color:var(--text-muted); line-height:1.5;">Encourage repeat orders automatically. Reward repeat customers with points, motivating regular high-ticket purchases.</p>
+            </div>
+
+            <div style="background-color: var(--bg-card); border: 1px solid var(--border-color); padding: 25px; border-top: 3px solid var(--gold-luxury);">
+              <div style="color: var(--gold-luxury); margin-bottom: 15px;"><i data-lucide="trending-up" style="width:32px; height:32px;"></i></div>
+              <h4 style="font-family: var(--font-sans); font-size:1rem; margin-bottom:10px;">5. Revenue Analytics</h4>
+              <p style="font-size:0.8rem; color:var(--text-muted); line-height:1.5;">Gain clear insight into what products viewers click, add to cart, and wishlist. Stock exactly what sells.</p>
+            </div>
+
+            <div style="background-color: var(--bg-card); border: 1px solid var(--border-color); padding: 25px; border-top: 3px solid var(--gold-luxury);">
+              <div style="color: var(--gold-luxury); margin-bottom: 15px;"><i data-lucide="check-square" style="width:32px; height:32px;"></i></div>
+              <h4 style="font-family: var(--font-sans); font-size:1rem; margin-bottom:10px;">6. Lead Collection</h4>
+              <p style="font-size:0.8rem; color:var(--text-muted); line-height:1.5;">Convert traffic automatically. Sign-up prompts capture names and numbers of high-intent visitors before they leave.</p>
+            </div>
+
+          </div>
+
+          <!-- Before vs After Revenue comparison matrix -->
+          <div class="comparison-section" style="margin-bottom: 40px;">
+            <div class="about-grid" style="gap: 30px; margin-bottom: 40px;">
+              <div>
+                <h3 style="font-size: 1.5rem; margin-bottom: 15px; color: #C2410C;"><i data-lucide="alert-triangle" style="vertical-align:middle; margin-right:8px;"></i> Today (Instagram Only)</h3>
+                <ul style="list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 0.85rem;">
+                  <li style="display:flex; align-items:start; gap:8px;"><i data-lucide="x" style="width:16px; height:16px; color:#DC2626; flex-shrink:0; margin-top:2px;"></i> <span><strong>Leads Slip Away</strong>: 95% of profile viewers leave without DM-ing. No way to re-contact.</span></li>
+                  <li style="display:flex; align-items:start; gap:8px;"><i data-lucide="x" style="width:16px; height:16px; color:#DC2626; flex-shrink:0; margin-top:2px;"></i> <span><strong>Manual Operations</strong>: Spending hours typing size charts, fabric specs, and payment details manually.</span></li>
+                  <li style="display:flex; align-items:start; gap:8px;"><i data-lucide="x" style="width:16px; height:16px; color:#DC2626; flex-shrink:0; margin-top:2px;"></i> <span><strong>No Data Ownership</strong>: Profile page, chats, and contact list depend entirely on social platform blocks.</span></li>
+                  <li style="display:flex; align-items:start; gap:8px;"><i data-lucide="x" style="width:16px; height:16px; color:#DC2626; flex-shrink:0; margin-top:2px;"></i> <span><strong>No Analytics</strong>: Inability to track exact analytics on which designs or materials are most popular.</span></li>
+                </ul>
+              </div>
+              <div>
+                <h3 style="font-size: 1.5rem; margin-bottom: 15px; color: #065F46;"><i data-lucide="check-circle" style="vertical-align:middle; margin-right:8px; color: var(--gold-luxury)"></i> With RK Boutique Website</h3>
+                <ul style="list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 0.85rem;">
+                  <li style="display:flex; align-items:start; gap:8px;"><i data-lucide="check" style="width:16px; height:16px; color:#10B981; flex-shrink:0; margin-top:2px;"></i> <span><strong>Automatic Leads Capture</strong>: Popups capture contact numbers of potential customers.</span></li>
+                  <li style="display:flex; align-items:start; gap:8px;"><i data-lucide="check" style="width:16px; height:16px; color:#10B981; flex-shrink:0; margin-top:2px;"></i> <span><strong>One-Click Checkouts</strong>: Size, product, and price automatically pre-formatted into one WhatsApp message.</span></li>
+                  <li style="display:flex; align-items:start; gap:8px;"><i data-lucide="check" style="width:16px; height:16px; color:#10B981; flex-shrink:0; margin-top:2px;"></i> <span><strong>A Luxury Digital Identity</strong>: Custom luxury domain establishes RK Boutique alongside major Indian fashion brands.</span></li>
+                  <li style="display:flex; align-items:start; gap:8px;"><i data-lucide="check" style="width:16px; height:16px; color:#10B981; flex-shrink:0; margin-top:2px;"></i> <span><strong>Repeat Sales Engine</strong>: Send catalog launches to past buyers via direct broadcasts with high read rates.</span></li>
+                </ul>
+              </div>
+            </div>
+
+            <h3 style="font-family:var(--font-sans); font-size:1rem; text-transform:uppercase; letter-spacing:0.05em; border-top:1px solid var(--border-color); padding-top:20px; margin-top:20px; color: var(--text-dark);">Potential Result Comparison</h3>
+            <div class="premium-table-wrap">
+              <table class="comp-table">
+                <thead>
+                  <tr>
+                    <th>Metric</th>
+                    <th>Current (Instagram Only)</th>
+                    <th>With Website</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Leads Captured / Month</strong></td>
+                    <td><span class="comp-tag tag-before">50</span></td>
+                    <td><span class="comp-tag tag-after">300</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Repeat Customers</strong></td>
+                    <td><span class="comp-tag tag-before">Low</span></td>
+                    <td><span class="comp-tag tag-after">High</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Revenue Tracking</strong></td>
+                    <td><span class="comp-tag tag-before">No</span></td>
+                    <td><span class="comp-tag tag-after">Yes</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Marketing Campaigns</strong></td>
+                    <td><span class="comp-tag tag-before">Manual</span></td>
+                    <td><span class="comp-tag tag-after">Automated</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Emotional pitch banner -->
+          <div class="growth-pitch-banner">
+            <i data-lucide="award" style="width: 48px; height: 48px; color: var(--gold-luxury); margin-bottom: 15px;"></i>
+            <h3>Unlock the RK Boutique Growth Engine</h3>
+            <p>You have built a wonderful fashion label with 25.6K followers and stunning collections. It is time to graduate beyond basic Instagram DMs. RK Boutique deserves a luxury website storefront that turns viewers into database assets, automates checkout, and scales your sales.</p>
+            <a href="https://wa.me/919867426461?text=Hello%20ChesitaWorkHub%2C%20I%20love%20the%20RK%20Boutique%20website%20demo!%20Let's%20discuss%20taking%20this%20online." target="_blank" class="btn btn-gold" style="font-size: 0.8rem; padding: 14px 32px;">
+              <i data-lucide="sparkles" style="margin-right: 8px; width: 16px; height: 16px;"></i> Partner with ChesitaWorkHub
+            </a>
+          </div>
+
+        </div>
+
+      </div>
+    </main>
+
+    <!-- SHARED FLOORING / DIALOGS / POPUPS -->
+
+    <!-- Product Details Modal Overlay -->
+    <div class="modal" id="product-detail-modal">
+      <div class="modal-content">
+        <button class="modal-close-btn" id="modal-close-btn">
+          <i data-lucide="x" style="width: 20px; height: 20px;"></i>
+        </button>
+        <div class="product-detail-grid" id="product-detail-modal-body">
+          <!-- Populated dynamically via app.js -->
+        </div>
+      </div>
+    </div>
+
+    <!-- 10% OFF Lead Capture Popup -->
+    <div class="popup-overlay" id="lead-capture-popup">
+      <div class="popup-card">
+        <button class="popup-close-btn" id="popup-close-btn">
+          <i data-lucide="x" style="width: 22px; height: 22px;"></i>
+        </button>
+        <div class="popup-gold-icon">
+          <i data-lucide="gift" style="width: 44px; height: 44px; stroke-width: 1.5;"></i>
+        </div>
+        <h2>Unlock Exclusive Luxury</h2>
+        <p>Get <strong>10% OFF</strong> on your first purchase & VIP access to our latest festival collections.</p>
+        
+        <form class="popup-form" id="lead-capture-form">
+          <div class="form-group">
+            <label for="lead-name">Your Full Name</label>
+            <input type="text" id="lead-name" class="form-control" placeholder="e.g. Priyan Shah" required />
+          </div>
+          <div class="form-group">
+            <label for="lead-phone">WhatsApp Number</label>
+            <input type="tel" id="lead-phone" class="form-control" placeholder="e.g. 9867XXXXXX" pattern="[0-9]{10}" title="Please enter a valid 10-digit mobile number" required />
+          </div>
+          <div class="form-group">
+            <label for="lead-email">Email Address</label>
+            <input type="email" id="lead-email" class="form-control" placeholder="name@domain.com" required />
+          </div>
+          <div class="form-group">
+            <label for="lead-category">Interested Fashion Category</label>
+            <select id="lead-category" class="form-control" required>
+              <option value="" disabled selected>Select category...</option>
+              <option value="sharara-sets">Sharara Sets</option>
+              <option value="designer-kurtis">Designer Kurtis</option>
+              <option value="indo-western">Indo-Western Sets</option>
+              <option value="wedding-collection">Wedding Wear</option>
+              <option value="party-wear">Party & Festive wear</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-gold" style="width: 100%; margin-top: 15px;">Claim My 10% Discount</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Floating AI Stylist chatbot assistant -->
+    <div id="chatbot-toggle" title="Talk to AI Fashion Stylist">
+      <i data-lucide="sparkles" style="width: 24px; height: 24px;"></i>
+    </div>
+
+    <div id="chatbot-container">
+      <div class="chatbot-header">
+        <div class="chatbot-header-title">
+          <div class="chatbot-header-logo">RK</div>
+          <div class="chatbot-header-info">
+            <h4>AI Fashion Assistant</h4>
+            <span>Interactive Stylist</span>
+          </div>
+        </div>
+        <button class="chatbot-close-btn" id="chatbot-close">
+          <i data-lucide="x" style="width: 18px; height: 18px;"></i>
+        </button>
+      </div>
+
+      <div class="chatbot-messages-wrap" id="chatbot-messages">
+        <!-- Messages populate dynamically -->
+      </div>
+
+      <div class="chatbot-chips-wrap" id="chatbot-chips">
+        <!-- Quick choice buttons render here -->
+      </div>
+
+      <form class="chatbot-input-wrap" id="chatbot-form">
+        <input type="text" class="chatbot-input-field" id="chatbot-input" placeholder="Ask about sizes, wedding suggests, or store hours..." />
+        <button type="submit" class="chatbot-send-btn">
+          <i data-lucide="send" style="width: 18px; height: 18px;"></i>
+        </button>
+      </form>
+    </div>
+
+    <!-- Mobile-First Sticky elements -->
+    <div class="mobile-bottom-nav">
+      <div class="mobile-nav-items">
+        <a href="#" class="mobile-nav-item active" id="mobile-home-btn">
+          <i data-lucide="home" style="width: 20px; height: 20px;"></i>
+          <span>Home</span>
+        </a>
+        <a href="#" class="mobile-nav-item" id="mobile-shop-btn">
+          <i data-lucide="shopping-bag" style="width: 20px; height: 20px;"></i>
+          <span>Shop</span>
+        </a>
+        <a href="#" class="mobile-nav-item" id="mobile-profile-btn">
+          <i data-lucide="user" style="width: 20px; height: 20px;"></i>
+          <span>Account</span>
+        </a>
+        <a href="#" class="mobile-nav-item" id="mobile-admin-btn" style="border-left:1px dashed var(--border-color); color: var(--gold-luxury)">
+          <i data-lucide="layout-dashboard" style="width: 20px; height: 20px;"></i>
+          <span>Admin</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Mobile Sticky WhatsApp Button -->
+    <a href="https://wa.me/919867426461?text=Hello%20RK%20Boutique%2C%20I%20have%20a%20question%20about%20your%20ethnic%20wear%20designs." target="_blank" class="sticky-whatsapp-mobile" title="Order on WhatsApp">
+      <i data-lucide="message-circle" style="width: 26px; height: 26px;"></i>
+    </a>
+
+    <!-- Success Toast Notification -->
+    <div class="toast" id="success-toast">
+      <i data-lucide="check-circle-2"></i>
+      <span id="toast-message">Action completed successfully!</span>
+    </div>
+
+    <!-- Footer storefront section -->
+    <footer id="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          
+          <div class="footer-col">
+            <div class="footer-about-logo">RK BOUTIQUE</div>
+            <p class="footer-about-text">Mumbai's premium fashion destination offering exquisite designer wear, handcraft ethnic suits, and customized styling services in Malad.</p>
+            <div class="footer-socials">
+              <a href="https://instagram.com/rkboutique9" target="_blank" class="footer-social-link"><i data-lucide="instagram" style="width: 16px; height: 16px;"></i></a>
+              <a href="https://wa.me/919867426461" target="_blank" class="footer-social-link"><i data-lucide="message-square" style="width: 16px; height: 16px;"></i></a>
+              <a href="tel:9867426461" class="footer-social-link"><i data-lucide="phone" style="width: 16px; height: 16px;"></i></a>
+            </div>
+          </div>
+
+          <div class="footer-col">
+            <h3>Fashion Collections</h3>
+            <ul class="footer-links-list">
+              <li><a href="#" onclick="window.scrollToSection('best-sellers')">Sharara Sets</a></li>
+              <li><a href="#" onclick="window.scrollToSection('best-sellers')">Designer Kurtis</a></li>
+              <li><a href="#" onclick="window.scrollToSection('best-sellers')">Indo-Western Sets</a></li>
+              <li><a href="#" onclick="window.scrollToSection('best-sellers')">Cotton Collection</a></li>
+              <li><a href="#" onclick="window.scrollToSection('best-sellers')">Wedding Wear</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3>Quick Links</h3>
+            <ul class="footer-links-list">
+              <li><a href="#" onclick="window.scrollToSection('home-section')">Home</a></li>
+              <li><a href="#" onclick="window.scrollToSection('collections-section')">Collections</a></li>
+              <li><a href="#" onclick="window.scrollToSection('about-section')">Our Story</a></li>
+              <li><a href="#" onclick="window.scrollToSection('visit-store')">Visit Boutique</a></li>
+              <li><a href="#" id="footer-admin-link" style="color: var(--gold-luxury); font-weight:600;">Owner Console</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3>Exclusive Invites</h3>
+            <p class="footer-about-text" style="margin-bottom: 15px;">Subscribe to receive catalog launches & festival fashion invites directly in your inbox.</p>
+            <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Thank you for subscribing! We will send you exclusive offers.');">
+              <input type="email" class="newsletter-input" placeholder="Your Email Address" required />
+              <button type="submit" class="newsletter-btn"><i data-lucide="mail" style="width: 14px; height: 14px;"></i></button>
+            </form>
+          </div>
+
+        </div>
+
+        <div class="footer-bottom">
+          <p>&copy; 2026 RK Boutique. All Rights Reserved.</p>
+          <p class="powered-by">Website Concept by <span>ChesitaWorkHub</span></p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Fake Live Activity Popup (Social Proof Widget) -->
+    <div class="live-activity-popup" id="live-activity-popup">
+      <div class="live-activity-avatar" id="live-activity-avatar">P</div>
+      <div class="live-activity-info">
+        <h5 id="live-activity-name">Priya from Mumbai</h5>
+        <p id="live-activity-text">just viewed Wedding Collection</p>
+      </div>
+    </div>
+
+    <!-- Main Module Script -->
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
